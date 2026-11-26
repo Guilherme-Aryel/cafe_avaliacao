@@ -33,12 +33,17 @@ class MainInterface(Interface):
         
         self.events_handle: EventsHandler = EventsHandler(self.events_json_handler)
 
-        self.products_interface: ProductInterface = ProductInterface(self.products_manager)
+        self.products_interface: ProductInterface = ProductInterface(
+            self.products_manager,
+            self.current_user
+        )
+        
         self.authentication_interface: AuthInterface = AuthInterface(
             self.users_manager,
             self.current_user,
             self.events_handle
         )
+        
         self.admin_interface: AdminInterface = AdminInterface(self.users_manager, self.current_user)
         self.shop_interface: ShopInterface = ShopInterface(self.products_manager, self.current_user)
         

@@ -1,6 +1,6 @@
 from interfaces.base import SimpleInterface
 from interfaces.products.sub.product_getters import ProductGetters, Product, ProductManager
-
+from interfaces.confirmation import YNConfirmationInterface
 
 class StockProductInterface(SimpleInterface):
     
@@ -10,6 +10,7 @@ class StockProductInterface(SimpleInterface):
         product_getters: ProductGetters
     ) -> None:
         
+        self.confirmation: YNConfirmationInterface = YNConfirmationInterface("s")
         self.product_getters: ProductGetters = product_getters
         self.products_manager: ProductManager = products_manager
     
@@ -50,3 +51,8 @@ class StockProductInterface(SimpleInterface):
                         print("Opção inválida\n")
 
             print(f"Stocked {quantity} units of {product.name}.")
+            
+            if not self.confirmation.run(
+                "Deseja continuar estocando?[s/n]"
+            ):
+                return

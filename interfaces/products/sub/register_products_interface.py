@@ -1,3 +1,5 @@
+from typing import cast
+
 from interfaces.base import SimpleInterface
 from interfaces.confirmation import YNConfirmationInterface
 from models.managers.products_manager import (
@@ -6,6 +8,9 @@ from models.managers.products_manager import (
 )
 from interfaces.products.sub.product_getters import ProductGetters
 from models.money.brl_money import BRLMoney
+from interfaces.products.sub.product_events_handler import ProductEventHandler
+from interfaces.products.events.base import ProductRegistrationEvent
+from models.dataclasses.user import User, UserHandler
 
 
 class RegisterProductInterface(SimpleInterface):
@@ -13,12 +18,16 @@ class RegisterProductInterface(SimpleInterface):
     def __init__(
         self,
         products_manager: ProductManager,
-        product_getters: ProductGetters
+        product_getters: ProductGetters,
+        product_event_handler: ProductEventHandler,
+        user_handler: UserHandler
     ) -> None:
-        
+         
+        self.product_event_handler: ProductEventHandler = product_event_handler
         self.products_manager: ProductManager = products_manager
         self.confirmation: YNConfirmationInterface = YNConfirmationInterface("s")
         self.product_getters: ProductGetters = product_getters
+        self.user_handler: UserHandler = user_handler
     
     
     def run(self) -> None:
@@ -38,6 +47,16 @@ class RegisterProductInterface(SimpleInterface):
             code,
             name,
             price=BRLMoney.parse_from_float(price)
+        )
+        
+        self.product_event_handler.lauch_new_event(
+            ProductRegistrationEvent(
+                product=product,
+                actor=(
+                    cast(User, self.user_handler.user).username
+                    if self.user_handler.is_user_set() else ""
+                )
+            )
         )
 
         self.products_manager.register_product(product)

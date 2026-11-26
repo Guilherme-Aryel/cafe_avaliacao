@@ -12,14 +12,19 @@ from interfaces.products.sub.stock_product_interface import StockProductInterfac
 from interfaces.products.sub.unregister_product_interface import UnregisterProductInterface
 from interfaces.products.sub.register_products_interface import RegisterProductInterface
 from interfaces.products.sub.product_getters import ProductGetters
+from interfaces.products.sub.product_events_handler import ProductEventHandler
+from models.dataclasses.user import UserHandler
 
 
 class ProductInterface(Interface):
 
-    def __init__(self, products_manager: ProductManager) -> None:
+    def __init__(self, products_manager: ProductManager, user_handler: UserHandler) -> None:
         super().__init__(accepted_permissions=["admin"])
         
         self.confirmation: YNConfirmationInterface = YNConfirmationInterface("s")
+        
+        self.product_event_handler: ProductEventHandler = ProductEventHandler()
+        self.user_handler: UserHandler = user_handler
         
         self.products_manager: ProductManager = products_manager
         self.product_getters: ProductGetters = ProductGetters(self.products_manager)
@@ -29,7 +34,8 @@ class ProductInterface(Interface):
         )
         
         self.change_product_interface: ChangeProductInterface = ChangeProductInterface(
-            self.products_manager, self.product_getters
+            self.products_manager, self.product_getters,
+            self.product_event_handler, self.user_handler
         )
         
         self.stock_product_interface: StockProductInterface = StockProductInterface(
@@ -41,7 +47,10 @@ class ProductInterface(Interface):
         )
         
         self.register_product_interface: RegisterProductInterface = RegisterProductInterface(
-            self.products_manager, self.product_getters
+            self.products_manager,
+            self.product_getters,
+            self.product_event_handler,
+            self.user_handler
         )
         
         self.command_dispatch: dict[str, Callable[[], None]] = {

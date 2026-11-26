@@ -1,0 +1,22 @@
+{
+    "123": {
+        "2026-11-26 18:59:21": {
+            "type": "modification",
+            "payload": {
+                "message": "Product 123 ('Capuccino') Modifications.NAME was modifed at 18:59:21 in 2026-11-26 by Guilherme Aryel",
+                "product": {
+                    "code": "123",
+                    "name": "Capuccino",
+                    "price": 1.0
+                },
+                "timestamp": "2026-11-26 18:59:21",
+                "new_product": {
+                    "code": "123",
+                    "name": "Capuccino",
+                    "price": 1.0
+                },
+                "modification": "name"
+            }
+        }
+    }
+}

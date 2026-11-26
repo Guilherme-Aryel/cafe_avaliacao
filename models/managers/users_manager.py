@@ -11,6 +11,10 @@ class UserManager:
         self.users_data: dict[str, dict[str, str]] = self.json_handler.read_json(default={})
         self.users: dict[str, User] = self.parse_users(self.users_data)
 
+    
+    def promote_user(self, user_id: str, new_role: str) -> None:
+        self.users[user_id].role = new_role
+    
 
     def count_role(self, role: str) -> int:
         return len([
@@ -37,12 +41,15 @@ class UserManager:
             k: user.to_dict()
             for k, user in self.users.items()
         }
+    
+    
+    def update(self) -> None:
+        self.json_handler.write_json(self.serialize_users())
 
-
+    
     def register_user(self, user: User) -> None:
         self.users[user.id] = user
-
-        self.json_handler.write_json(self.serialize_users())
+        self.update()
 
 
     def get_user(self, username: str) -> User | None:
@@ -74,4 +81,7 @@ class UserManager:
             raise SoleAdminDeletionError(actor, user)
 
         del self.users[user.id]
+        
+        self.update()
+        
         return True

@@ -28,10 +28,10 @@ class AdminInterface(Interface):
 
     def promote_user(self) -> None:
         username: str = input("Enter the username of the user to promote: ")
-        user = self.users_manager.get_user(username)
+        user: User | None = self.users_manager.get_user(username)
 
-        if user:
-            user.role = "admin"
+        if user is not None:
+            self.users_manager.promote_user(user.id, "admin")
             print(f"User {username} has been promoted to admin.")
         else:
             print(f"User {username} not found.")

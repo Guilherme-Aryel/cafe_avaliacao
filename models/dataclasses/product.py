@@ -1,4 +1,4 @@
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from typing import cast
 
 from models.money.brl_money import BRLMoney
@@ -9,6 +9,10 @@ class Product:
     code: str
     name: str
     price: BRLMoney
+    is_copy: bool = field(
+        kw_only=True,
+        default=False
+    )
 
     def __post_init__(self) -> None:
         if not self.code:
@@ -30,11 +34,21 @@ class Product:
     
 
     def to_dict(self) -> dict[str, str | float]:
+        """Returns { "code": str, "name": str, "price": float}"""
         return {
             "code": self.code,
             "name": self.name,
             "price": float(self.price)
         }
+    
+    
+    def copy(self) -> "Product":
+        return Product(
+            self.code,
+            self.name,
+            self.price,
+            is_copy=True
+        )
 
 
     @classmethod

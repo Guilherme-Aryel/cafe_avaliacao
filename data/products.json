@@ -7,9 +7,9 @@
     },
     "123": {
         "code": "123",
-        "name": "Pera",
+        "name": "Capuccino",
         "price": 1.0,
-        "quantity": 0
+        "quantity": 5
     },
     "432": {
         "code": "432",
@@ -21,6 +21,12 @@
         "code": "543",
         "name": "Maçã",
         "price": 500.0,
+        "quantity": 0
+    },
+    "654": {
+        "code": "654",
+        "name": "Melão",
+        "price": 600.0,
         "quantity": 0
     }
 }
