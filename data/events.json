@@ -51,6 +51,38 @@
         "2026-11-26 18:59:47": {
             "type": "success_to_sign_in",
             "message": "Alguém conseguim logar na sua conta."
+        },
+        "2026-11-27 21:14:41": {
+            "type": "success_to_sign_in",
+            "message": "Alguém conseguim logar na sua conta."
+        },
+        "2026-11-27 21:36:34": {
+            "type": "success_to_sign_in",
+            "message": "Alguém conseguim logar na sua conta."
+        },
+        "2026-11-27 21:45:42": {
+            "type": "success_to_sign_in",
+            "message": "Alguém conseguim logar na sua conta."
+        },
+        "2026-11-27 21:47:37": {
+            "type": "success_to_sign_in",
+            "message": "Alguém conseguim logar na sua conta."
+        },
+        "2026-11-27 21:49:18": {
+            "type": "success_to_sign_in",
+            "message": "Alguém conseguim logar na sua conta."
+        },
+        "2026-11-27 22:46:12": {
+            "type": "success_to_sign_in",
+            "message": "Alguém conseguim logar na sua conta."
+        },
+        "2026-11-27 22:50:48": {
+            "type": "success_to_sign_in",
+            "message": "Alguém conseguim logar na sua conta."
+        },
+        "2026-12-03 10:15:37": {
+            "type": "success_to_sign_in",
+            "message": "Alguém conseguim logar na sua conta."
         }
     },
     "cd0db0e2-c033-4e95-af47-e00f72d0c519": {
@@ -59,6 +91,18 @@
             "message": "'Guilherme Aryel' conseguiu logar na sua conta."
         },
         "2026-11-16 23:07:35": {
+            "type": "success_to_sign_in",
+            "message": "'Guilherme Aryel' conseguiu logar na sua conta."
+        }
+    },
+    "e1610d0d-540c-4a42-9d90-0538066d8749": {
+        "2026-11-27 19:26:06": {
+            "type": "attempt_to_sign_in",
+            "message": "'jean noticias' tentou logar na sua conta."
+        }
+    },
+    "698a638a-e29d-46ce-85bb-9a5c9fef7ded": {
+        "2026-11-27 22:54:22": {
             "type": "success_to_sign_in",
             "message": "'Guilherme Aryel' conseguiu logar na sua conta."
         }

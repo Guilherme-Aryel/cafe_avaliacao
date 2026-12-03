@@ -1,12 +1,12 @@
 from collections.abc import Callable
-from typing import Any, cast
 from time import sleep
+from typing import Any, cast
 
+from errors.users import SoleAdminDeletionError
 from interfaces.base import Interface
 from interfaces.confirmation import YNConfirmationInterface
-from models.managers.users_manager import UserManager
 from models.dataclasses.user import User, UserHandler
-from errors.users import SoleAdminDeletionError
+from models.managers.users_manager import UserManager
 from utils import clear_terminal
 
 
@@ -16,15 +16,16 @@ class AdminInterface(Interface):
 
         self.admin: UserHandler = admin
         self.users_manager = users_manager
-        self.confirmation_interface: YNConfirmationInterface = YNConfirmationInterface("s")
+        self.confirmation_interface: YNConfirmationInterface = YNConfirmationInterface(
+            "s"
+        )
 
         self.dispatch_dict: dict[str, Callable[[], Any]] = {
             "promover": self.promote_user,
             "remover": self.remove_user,
             "encontrar": self.find_user,
-            "sair": lambda: None
+            "sair": lambda: None,
         }
-
 
     def promote_user(self) -> None:
         username: str = input("Enter the username of the user to promote: ")
@@ -35,7 +36,6 @@ class AdminInterface(Interface):
             print(f"User {username} has been promoted to admin.")
         else:
             print(f"User {username} not found.")
-
 
     def find_user(self) -> None:
         print("< digite 'cancel' para cancelar a ação >")
@@ -55,7 +55,6 @@ class AdminInterface(Interface):
             print(f"Usuário encontrado: {user.username} (role: {user.role})")
             input("\nPressione Enter para continuar...")
             clear_terminal()
-
 
     def remove_user(self) -> None:
         if not self.admin.is_user_set():
@@ -87,19 +86,20 @@ class AdminInterface(Interface):
             try:
                 self.users_manager.remove_user(username, cast(User, self.admin.user))
             except SoleAdminDeletionError:
-                print("Você é o único administrador registrado! Deletar seu registro deixará o sistema sem administradores.\n")
+                print(
+                    "Você é o único administrador registrado! Deletar seu registro deixará o sistema sem administradores.\n"
+                )
                 continue
-            
+
             print("Usuário removido com sucesso!")
             break
-    
 
     def run(self) -> None:
-        print("-"*20, "Admin Interface", "-"*20)
+        print("-" * 20, "Admin Interface", "-" * 20)
 
         while True:
             print("Available commands:")
-            for command in self.dispatch_dict.keys():
+            for command in self.dispatch_dict:
                 print(f"- {command}")
 
             entry: str = input(">>> ")

@@ -1,7 +1,7 @@
 from dataclasses import dataclass
 from typing import ClassVar
 
-from errors.email import LongEmailError, InvalidEmailFormatError
+from errors.email import InvalidEmailFormatError, LongEmailError
 
 
 @dataclass(frozen=True)
@@ -18,7 +18,6 @@ class Email:
         object.__setattr__(self, "address", normalized)
         self.validate_email(normalized)
 
-    
     def validate_email(self, address: str) -> None:
         if len(address) > self._LENGTH:
             raise LongEmailError(address, "full")
@@ -38,13 +37,13 @@ class Email:
         if len(local_part) > self._LOCAL_PART_LENGTH:
             raise LongEmailError(
                 address,
-                f"Email local part length must be less than or equal to {self._LOCAL_PART_LENGTH} characters."
+                f"Email local part length must be less than or equal to {self._LOCAL_PART_LENGTH} characters.",
             )
 
         if len(domain) > self._DOMAIN_LENGTH:
             raise LongEmailError(
                 address,
-                f"Email domain length must be less than or equal to {self._DOMAIN_LENGTH} characters."
+                f"Email domain length must be less than or equal to {self._DOMAIN_LENGTH} characters.",
             )
 
         if "." not in domain or domain.startswith(".") or domain.endswith("."):
@@ -57,9 +56,11 @@ class Email:
         if any(not sub or len(sub) > self._SUB_DOMAIN_LENGTH for sub in subdomains):
             raise LongEmailError(
                 address,
-                f"Email subdomain length must be less than or equal to {self._SUB_DOMAIN_LENGTH} characters."
+                f"Email subdomain length must be less than or equal to {self._SUB_DOMAIN_LENGTH} characters.",
             )
 
-    
     def __str__(self) -> str:
         return self.address
+
+
+email = Email("guilherme@gmail.com")

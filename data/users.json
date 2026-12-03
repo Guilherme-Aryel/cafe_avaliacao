@@ -1,20 +1,38 @@
 {
-  "c3424ba4-95ba-4f34-8c8a-4a45962b2bbc": {
-    "username": "Guilherme Aryel",
-    "email": "guilherme.aryel@gmail.com",
-    "password": "123",
-    "role": "admin"
-  },
-  "dc936e39-e01d-4b6e-805e-3640f98e357c": {
-    "username": "João",
-    "email": "joao.pedro@gmail.com",
-    "password": "321",
-    "role": "user"
-  },
-  "cd0db0e2-c033-4e95-af47-e00f72d0c519": {
-    "username": "Ana",
-    "email": "ana.rosa@gmail.com",
-    "password": "321",
-    "role": "user"
-  }
+    "c3424ba4-95ba-4f34-8c8a-4a45962b2bbc": {
+        "username": "Guilherme Aryel",
+        "email": "guilherme.aryel@gmail.com",
+        "password": "123",
+        "role": "admin"
+    },
+    "dc936e39-e01d-4b6e-805e-3640f98e357c": {
+        "username": "João",
+        "email": "joao.pedro@gmail.com",
+        "password": "321",
+        "role": "user"
+    },
+    "cd0db0e2-c033-4e95-af47-e00f72d0c519": {
+        "username": "Ana",
+        "email": "ana.rosa@gmail.com",
+        "password": "321",
+        "role": "user"
+    },
+    "e1610d0d-540c-4a42-9d90-0538066d8749": {
+        "username": "jean noticias",
+        "email": "jeannoticias123@gmail.com",
+        "password": "papelao123",
+        "role": "user"
+    },
+    "698a638a-e29d-46ce-85bb-9a5c9fef7ded": {
+        "username": "Camila",
+        "email": "camila@gmail.com",
+        "password": "123",
+        "role": "user"
+    },
+    "43d71e13-a95a-4b58-8969-9de861373297": {
+        "username": "João Marques",
+        "email": "joao.marques@gmail.com",
+        "password": "321",
+        "role": "user"
+    }
 }
